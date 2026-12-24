@@ -1,0 +1,54 @@
+{
+  "input": {
+    "schemaVersion": "1.0.0",
+    "id": "zero-concentration",
+    "isSynthetic": true,
+    "modelVersion": "synthetic-only-v1",
+    "trip": {
+      "id": "synthetic-trip",
+      "startedAt": "2026-09-10T00:00:00Z",
+      "endedAt": "2026-09-10T00:30:00Z",
+      "timeZone": "Asia/Seoul"
+    },
+    "slices": [
+      {
+        "id": "slice-1",
+        "startedAt": "2026-09-10T00:00:00Z",
+        "endedAt": "2026-09-10T00:30:00Z",
+        "environment": "outdoor",
+        "activity": "walking",
+        "concentrations": {
+          "pm25": {
+            "valueUgPerM3": 0,
+            "status": "observation_based",
+            "sourceId": "synthetic:test-source",
+            "sourceVersion": "1"
+          },
+          "pm10": null
+        },
+        "ventilation": {
+          "litersPerMinute": 20,
+          "method": "activity_baseline",
+          "modelVersion": "synthetic-only-v1",
+          "sourceId": "synthetic:unit-test"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "pm25": {
+      "doseUg": 0,
+      "scopeSeconds": 1800,
+      "calculatedSeconds": 1800,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "full"
+    },
+    "pm10": {
+      "doseUg": null,
+      "scopeSeconds": 1800,
+      "calculatedSeconds": 0,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "none"
+    }
+  }
+}

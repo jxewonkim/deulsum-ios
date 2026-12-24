@@ -1,0 +1,59 @@
+{
+  "input": {
+    "schemaVersion": "1.0.0",
+    "id": "constant-30m",
+    "isSynthetic": true,
+    "modelVersion": "synthetic-only-v1",
+    "trip": {
+      "id": "synthetic-trip",
+      "startedAt": "2026-09-10T00:00:00Z",
+      "endedAt": "2026-09-10T00:30:00Z",
+      "timeZone": "Asia/Seoul"
+    },
+    "slices": [
+      {
+        "id": "slice-1",
+        "startedAt": "2026-09-10T00:00:00Z",
+        "endedAt": "2026-09-10T00:30:00Z",
+        "environment": "outdoor",
+        "activity": "walking",
+        "concentrations": {
+          "pm25": {
+            "valueUgPerM3": 40,
+            "status": "observation_based",
+            "sourceId": "synthetic:test-source",
+            "sourceVersion": "1"
+          },
+          "pm10": {
+            "valueUgPerM3": 60,
+            "status": "observation_based",
+            "sourceId": "synthetic:test-source",
+            "sourceVersion": "1"
+          }
+        },
+        "ventilation": {
+          "litersPerMinute": 20,
+          "method": "activity_baseline",
+          "modelVersion": "synthetic-only-v1",
+          "sourceId": "synthetic:unit-test"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "pm25": {
+      "doseUg": 24,
+      "scopeSeconds": 1800,
+      "calculatedSeconds": 1800,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "full"
+    },
+    "pm10": {
+      "doseUg": 36,
+      "scopeSeconds": 1800,
+      "calculatedSeconds": 1800,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "full"
+    }
+  }
+}

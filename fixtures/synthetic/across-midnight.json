@@ -1,0 +1,90 @@
+{
+  "input": {
+    "schemaVersion": "1.0.0",
+    "id": "across-midnight",
+    "isSynthetic": true,
+    "modelVersion": "synthetic-only-v1",
+    "trip": {
+      "id": "synthetic-trip",
+      "startedAt": "2026-09-10T14:50:00Z",
+      "endedAt": "2026-09-10T15:10:00Z",
+      "timeZone": "Asia/Seoul"
+    },
+    "slices": [
+      {
+        "id": "slice-1",
+        "startedAt": "2026-09-10T14:50:00Z",
+        "endedAt": "2026-09-10T15:10:00Z",
+        "environment": "outdoor",
+        "activity": "walking",
+        "concentrations": {
+          "pm25": {
+            "valueUgPerM3": 40,
+            "status": "observation_based",
+            "sourceId": "synthetic:test-source",
+            "sourceVersion": "1"
+          },
+          "pm10": null
+        },
+        "ventilation": {
+          "litersPerMinute": 20,
+          "method": "activity_baseline",
+          "modelVersion": "synthetic-only-v1",
+          "sourceId": "synthetic:unit-test"
+        }
+      }
+    ]
+  },
+  "expected": {
+    "pm25": {
+      "doseUg": 16,
+      "scopeSeconds": 1200,
+      "calculatedSeconds": 1200,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "full"
+    },
+    "pm10": {
+      "doseUg": null,
+      "scopeSeconds": 1200,
+      "calculatedSeconds": 0,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "none"
+    },
+    "daily": [
+      {
+        "date": "2026-09-10",
+        "pm25": {
+          "doseUg": 8,
+          "scopeSeconds": 600,
+          "calculatedSeconds": 600,
+          "modeledConcentrationSeconds": 0,
+          "coverage": "full"
+        },
+        "pm10": {
+          "doseUg": null,
+          "scopeSeconds": 600,
+          "calculatedSeconds": 0,
+          "modeledConcentrationSeconds": 0,
+          "coverage": "none"
+        }
+      },
+      {
+        "date": "2026-09-11",
+        "pm25": {
+          "doseUg": 8,
+          "scopeSeconds": 600,
+          "calculatedSeconds": 600,
+          "modeledConcentrationSeconds": 0,
+          "coverage": "full"
+        },
+        "pm10": {
+          "doseUg": null,
+          "scopeSeconds": 600,
+          "calculatedSeconds": 0,
+          "modeledConcentrationSeconds": 0,
+          "coverage": "none"
+        }
+      }
+    ]
+  }
+}

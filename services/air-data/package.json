@@ -1,0 +1,16 @@
+{
+  "name": "inhale-air-data",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.7.0",
+    "npm": ">=11.19.0"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "collect": "node src/collect.ts",
+    "collect:subway": "node src/collect-subway.ts",
+    "test": "node --test test/*.test.ts"
+  }
+}

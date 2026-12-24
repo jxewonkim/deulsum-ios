@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Deulsum normalized exposure input v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "isSynthetic", "modelVersion", "trip", "slices"],
+  "properties": {
+    "schemaVersion": {"const": "1.0.0"},
+    "id": {"type": "string", "minLength": 1},
+    "isSynthetic": {"type": "boolean"},
+    "modelVersion": {"type": "string", "minLength": 1},
+    "trip": {"$ref": "#/$defs/trip"},
+    "slices": {"type": "array", "items": {"$ref": "#/$defs/slice"}}
+  },
+  "$defs": {
+    "timestamp": {"type": "string", "format": "date-time", "pattern": "Z$"},
+    "trip": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "startedAt", "endedAt", "timeZone"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "startedAt": {"$ref": "#/$defs/timestamp"},
+        "endedAt": {"$ref": "#/$defs/timestamp"},
+        "timeZone": {"const": "Asia/Seoul"}
+      }
+    },
+    "concentration": {
+      "type": "object", "additionalProperties": false,
+      "required": ["valueUgPerM3", "status", "sourceId", "sourceVersion"],
+      "properties": {
+        "valueUgPerM3": {"type": "number", "minimum": 0},
+        "status": {"enum": ["observation_based", "modeled"]},
+        "sourceId": {"type": "string", "minLength": 1},
+        "sourceVersion": {"type": "string", "minLength": 1}
+      }
+    },
+    "ventilation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["litersPerMinute", "method", "modelVersion", "sourceId"],
+      "properties": {
+        "litersPerMinute": {"type": "number", "exclusiveMinimum": 0},
+        "method": {"enum": ["activity_baseline", "heart_rate_model"]},
+        "modelVersion": {"type": "string", "minLength": 1},
+        "sourceId": {"type": "string", "minLength": 1}
+      }
+    },
+    "slice": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "startedAt", "endedAt", "environment", "activity", "concentrations", "ventilation"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "startedAt": {"$ref": "#/$defs/timestamp"},
+        "endedAt": {"$ref": "#/$defs/timestamp"},
+        "environment": {"enum": ["outdoor", "subway_platform", "subway_car", "unknown"]},
+        "activity": {"enum": ["walking", "running", "resting", "riding", "unknown"]},
+        "concentrations": {
+          "type": "object", "additionalProperties": false, "required": ["pm25", "pm10"],
+          "properties": {
+            "pm25": {"anyOf": [{"$ref": "#/$defs/concentration"}, {"type": "null"}]},
+            "pm10": {"anyOf": [{"$ref": "#/$defs/concentration"}, {"type": "null"}]}
+          }
+        },
+        "ventilation": {"anyOf": [{"$ref": "#/$defs/ventilation"}, {"type": "null"}]}
+      }
+    }
+  }
+}

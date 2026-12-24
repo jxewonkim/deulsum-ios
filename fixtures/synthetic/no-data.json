@@ -1,0 +1,31 @@
+{
+  "input": {
+    "schemaVersion": "1.0.0",
+    "id": "no-data",
+    "isSynthetic": true,
+    "modelVersion": "synthetic-only-v1",
+    "trip": {
+      "id": "synthetic-trip",
+      "startedAt": "2026-09-10T00:00:00Z",
+      "endedAt": "2026-09-10T00:30:00Z",
+      "timeZone": "Asia/Seoul"
+    },
+    "slices": []
+  },
+  "expected": {
+    "pm25": {
+      "doseUg": null,
+      "scopeSeconds": 1800,
+      "calculatedSeconds": 0,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "none"
+    },
+    "pm10": {
+      "doseUg": null,
+      "scopeSeconds": 1800,
+      "calculatedSeconds": 0,
+      "modeledConcentrationSeconds": 0,
+      "coverage": "none"
+    }
+  }
+}
