@@ -1,42 +1,42 @@
-# 들숨 (Deulsum)
+# Deulsum
 
-옥외에서 이동하며 일하는 사람이 이동 구간별로 들이마신 미세먼지(PM2.5, PM10) 양을 추정하는 iOS 앱입니다.
+Deulsum ("inhalation" in Korean) is an iOS app that estimates how much particulate matter (PM2.5 and PM10) is inhaled on each trip segment by people who move around outdoors for work.
 
-## 상태
+## Status
 
-iOS 시제품입니다. 자동 테스트와 일부 실제 기기 확인까지 진행했고, 현장에서 측정기와 비교하는 성능 평가는 아직 하지 않았습니다. AI 코딩 에이전트를 활용해 만들었습니다.
+This is an iOS prototype. It has gone through automated tests and some checks on a real device. Its performance has not yet been evaluated in the field against a measuring instrument. The app's interface is in Korean. Built with AI coding agents.
 
-## 해결하려는 문제
+## Problem
 
-대기질 앱은 지역의 현재 농도를 보여 주지만, 한 사람이 얼마 동안 어떤 강도로 움직였는지는 반영하지 않습니다. 들숨은 이동 시간, 측정소 농도, 활동 강도별 분당 환기량(1분 동안 들이쉬는 공기량)을 묶어 구간별 흡입량을 계산하고, 전체 기록 시간 중 몇 분을 계산할 수 있었는지 함께 보여 줍니다.
+Air quality apps show the current concentration for an area, but they do not account for how long or at what intensity a person was moving. Deulsum combines travel time, monitoring station concentrations, and minute ventilation (the volume of air breathed in over 1 minute) for each activity level to calculate the inhaled dose per segment. It also shows how many minutes of the total recorded time could be calculated.
 
-## 핵심 동작 방식
+## How it works
 
 ```
-흡입량(µg) = 농도(µg/m³) x 분당 환기량(L/min) x 시간(분) / 1000
-예) 40 µg/m³ x 20 L/min x 30분 / 1000 = 24 µg
+Inhaled dose (µg) = concentration (µg/m³) x minute ventilation (L/min) x time (min) / 1000
+Example: 40 µg/m³ x 20 L/min x 30 min / 1000 = 24 µg
 ```
 
-- **이동 기록**: GPS 또는 수동으로 기록하고, 완료한 이동을 실외·승강장·객차 등의 구간으로 나눕니다. 기록은 기기의 SQLite에만 저장합니다.
-- **농도**: 서버가 에어코리아 측정소의 시간대별 PM2.5·PM10을 수집합니다. 측정값은 표시 시각 직전 1시간에 적용합니다.
-- **환기량**: 미국 EPA Exposure Factors Handbook(2011) Table 6-2의 평균 분당 환기량을 씁니다. 21세 이상 7개 연령대와 4개 활동 강도, 모두 28개 값입니다. 연령과 강도는 사용자가 직접 고릅니다.
-- **미산정**: 농도나 환기량이 없는 구간은 0으로 채우거나 앞뒤 값으로 메우지 않고 미산정으로 남깁니다. 미산정 시간도 전체 기록 시간에 포함합니다.
-- **하루 합계**: 이동마다 계산 결과 하나를 골라 날짜별로 더합니다. PM2.5와 PM10은 더하지 않으며, 두 이동이 겹친 시간은 미산정으로 둡니다.
+- **Trip recording**: Trips are recorded by GPS or manually, and a completed trip is divided into segments such as outdoors, platform, and train car. Records are stored only in SQLite on the device.
+- **Concentration**: The server collects hourly PM2.5 and PM10 from an AirKorea monitoring station. Each reading is applied to the 1-hour period immediately before its timestamp.
+- **Ventilation**: The app uses mean minute ventilation from Table 6-2 of the US EPA Exposure Factors Handbook (2011). There are 28 values in total, covering 7 age groups from age 21 up and 4 activity levels. Users choose their own age and activity level.
+- **Not calculated**: A segment with no concentration or ventilation value is left as "not calculated". It is not filled with 0 or with neighboring values. Time that is not calculated still counts toward the total recorded time.
+- **Daily total**: You select one calculation result for each trip, and the app adds them up by date. PM2.5 and PM10 are never added together, and any time when two trips overlap is left as not calculated.
 
-## 폴더 구조
+## Folder structure
 
-| 경로 | 내용 |
+| Path | Contents |
 |---|---|
-| `apps/ios/` | SwiftUI 앱, 단위·UI 테스트, XcodeGen 명세 |
-| `packages/ExposureCore/` | 흡입량 계산, EPA 환기량 표, 시간 정합 |
-| `packages/TripCore/` | 이동·구간·계산 이력 저장(SQLite) |
-| `services/air-data/` | 에어코리아 수집 명령과 조회 서버(Node.js) |
-| `contracts/` | 계산 입력 스키마와 모듈별 규칙 |
-| `fixtures/synthetic/` | 가상 입력 5개와 손으로 계산한 기댓값 |
+| `apps/ios/` | SwiftUI app, unit and UI tests, XcodeGen spec |
+| `packages/ExposureCore/` | Inhaled dose calculation, EPA ventilation table, time alignment |
+| `packages/TripCore/` | Storage for trips, segments, and calculation history (SQLite) |
+| `services/air-data/` | AirKorea collection commands and query server (Node.js) |
+| `contracts/` | Calculation input schema and rules for each module |
+| `fixtures/synthetic/` | 5 synthetic inputs and expected values calculated by hand |
 
-## 실행 방법
+## Getting started
 
-개발에 쓴 버전은 Xcode 26.6, Node.js 26.7.0이고 앱의 최소 버전은 iOS 18입니다. 외부 패키지는 쓰지 않습니다. 아래 명령은 저장소 루트에서 실행합니다.
+Development used Xcode 26.6 and Node.js 26.7.0, and the app requires iOS 18 or later. There are no external packages. Run the commands below from the repository root.
 
 ```sh
 swift test --package-path packages/ExposureCore
@@ -44,18 +44,18 @@ swift test --package-path packages/TripCore
 npm --prefix services/air-data test
 ```
 
-앱은 `apps/ios/Deulsum.xcodeproj`를 열어 `Deulsum` 스킴으로 실행합니다. 실제 기기에 설치하려면 본인의 서명 팀을 지정해야 합니다. 이동 기록과 가상 데이터 데모는 키 없이 동작합니다.
+To run the app, open `apps/ios/Deulsum.xcodeproj` and use the `Deulsum` scheme. Installing it on a real device requires setting your own signing team. Trip recording and the synthetic data demo work without any keys.
 
-실제 농도를 쓰려면 공공데이터포털에서 [에어코리아 대기오염정보](https://www.data.go.kr/data/15073861/openapi.do) 활용 신청을 하고 `services/air-data/.env.example`을 `.env`로 복사해 인증키, 측정소명, 지역 ID를 채웁니다. 앱 실행 환경 변수에는 `DEULSUM_AIR_DATA_REFERENCE_BASE_URL`과 `DEULSUM_AIR_DATA_REFERENCE_REGION_ID`를 넣습니다. 수집 명령은 [서버 안내](services/air-data/README.md)에 있습니다. 인증키는 서버에만 두고 앱에는 넣지 않습니다.
+To use real concentrations, request access to [AirKorea air pollution information](https://www.data.go.kr/data/15073861/openapi.do) (in Korean) on the Korea Public Data Portal. Then copy `services/air-data/.env.example` to `.env` and fill in the API key, station name, and region ID. Set `DEULSUM_AIR_DATA_REFERENCE_BASE_URL` and `DEULSUM_AIR_DATA_REFERENCE_REGION_ID` in the app's run environment variables. The collection commands are in the [server guide](services/air-data/README.md) (in Korean). The API key stays on the server only and does not go in the app.
 
-## 평가 설계
+## Evaluation design
 
-규칙을 정하는 탐색 참가자와 최종 평가 참가자를 처음부터 분리하고, 최종 평가 자료를 보기 전에 계산 방법과 제외 규칙을 고정하도록 설계했습니다. 앱이 적용한 실외 농도를 같은 시간과 환경에서 잰 휴대 측정기 농도와 비교해 편향과 평균절대오차를 구하고, 계산하지 못한 시간의 비율도 함께 보고합니다. 참가자 모집과 측정은 아직 시작하지 않았습니다.
+The design separates the exploratory participants, whose data are used to set the rules, from the final evaluation participants from the start. The calculation method and exclusion rules are to be fixed before anyone looks at the final evaluation data. The outdoor concentration applied by the app will be compared with the concentration from a portable instrument measured at the same time and in the same environment, to obtain bias and mean absolute error. The proportion of time that could not be calculated will also be reported. Participant recruitment and measurement have not started yet.
 
-## 한계
+## Limitations
 
-- 결과는 추정치입니다. 개인이 실제로 들이마신 양이나 질병 위험을 측정한 값이 아닙니다.
-- 설정한 측정소 한 곳의 농도를 실외 구간 전체에 적용합니다. 위치에 따라 측정소를 자동으로 고르지 않으므로 이동 경로의 농도와 다를 수 있습니다.
-- 환기량은 미국 성인 집단 평균이며 한국인이나 개인에 맞춰 보정하지 않았습니다.
-- 지하역사 PM2.5는 수집만 하고, 단위와 측정 시각 기준을 확인하지 못해 계산에 쓰지 않습니다. 승강장과 객차 구간은 미산정입니다.
-- 작업 일정이나 사업장 관리 같은 근로자 전용 기능은 없습니다. 웨어러블 연동도 없습니다.
+- Results are estimates. They are not measurements of what an individual actually inhaled or of disease risk.
+- The concentration from one configured monitoring station is applied to all outdoor segments. The app does not choose a station automatically by location, so the value may differ from the concentration along the route.
+- Ventilation values are averages for the US adult population and have not been adjusted for Koreans or for individuals.
+- PM2.5 in underground subway stations is collected but not used in calculations, because its units and the definition of its measurement timestamps could not be confirmed. Platform and train car segments are not calculated.
+- There are no features specific to workers, such as work schedules or worksite management. There is no wearable integration either.
