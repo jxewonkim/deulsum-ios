@@ -2,6 +2,14 @@
 
 Deulsum ("inhalation" in Korean) is an iOS app that estimates how much particulate matter (PM2.5 and PM10) is inhaled on each trip segment by people who move around outdoors for work.
 
+<p>
+  <img src="docs/screenshots/trip-segments.png" width="240" alt="Segment screen: a 30-minute trip with 10 minutes entered as a subway ride and 20 minutes left as unknown">
+  <img src="docs/screenshots/demo-dose-and-coverage.png" width="240" alt="Result screen: PM2.5 estimate of 16.00 µg from 20 of 30 minutes, and PM10 marked as not calculated because data are missing">
+  <img src="docs/screenshots/daily-report.png" width="240" alt="Daily report: PM2.5 subtotal of 2.6 µg from 20 of 40 recorded minutes, with no PM10 result and 10 overlapping minutes left out">
+</p>
+
+Screenshots were taken in the iOS simulator with the synthetic sample data in this repository. The trips and values are not real measurements.
+
 ## Status
 
 This is an iOS prototype. It has gone through automated tests and some checks on a real device. Its performance has not yet been evaluated in the field against a measuring instrument. The app's interface is in Korean. Built with AI coding agents.
